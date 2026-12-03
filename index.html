@@ -364,7 +364,14 @@ html[data-l="zh"] .hero-h1 {
   margin-bottom: 14px;
 }
 .hero-preview { display: block; }
-.hero-preview img { width: 100%; height: auto; border-radius: 4px; }
+.hero-preview svg { display: block; width: 100%; height: auto; }
+.hero-preview-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .hero-frame-foot {
   display: flex;
   align-items: center;
@@ -1175,12 +1182,41 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 
       <div class="hero-frame">
         <div class="hero-frame-head">
-          <span><span lang="en">Six Tracks · Four Interchanges</span><span lang="zh">六条主线 · 四座换乘站</span></span>
+          <span><span lang="en">Research connections</span><span lang="zh">研究关系示意</span></span>
           <span>2026.01 — 2026.11</span>
         </div>
         <a class="hero-preview" href="#roadmap">
-          <img lang="en" src="assets/safety-metro-2026-en.png" alt="Preview of the Evolution Map. Open the interactive map." width="4222" height="2242">
-          <img lang="zh" src="assets/safety-metro-2026.png" alt="演进路线图预览。点击打开交互路线图。" width="4222" height="2242">
+          <span class="hero-preview-label" lang="en">Open Evolution Map</span>
+          <span class="hero-preview-label" lang="zh">打开演进路线图</span>
+          <svg viewBox="0 0 460 228" fill="none" aria-hidden="true">
+            <g stroke="rgba(232,238,233,0.08)" stroke-width="1">
+              <line x1="56" y1="12" x2="56" y2="212"/><line x1="138" y1="12" x2="138" y2="212"/>
+              <line x1="220" y1="12" x2="220" y2="212"/><line x1="302" y1="12" x2="302" y2="212"/>
+              <line x1="384" y1="12" x2="384" y2="212"/>
+            </g>
+            <path d="M16 23 H110 L122 40.5 L134 23 H191 L203 40.5 L215 23 H444" stroke="#c88a45" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M16 58 H110 L122 40.5 L134 58 H191 L203 40.5 L215 58 H367 L379 75.5 L391 58 H444" stroke="#d5a438" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M16 93 H64 L76 110.5 L88 93 H367 L379 75.5 L391 93 H389 L401 110.5 L413 93 H444" stroke="#5b90bf" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M16 128 H64 L76 110.5 L88 128 H295 L307 145.5 L319 128 H389 L401 110.5 L413 128 H444" stroke="#89a5bd" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M16 163 H110 L122 180.5 L134 163 H240 L252 180.5 L264 163 H295 L307 145.5 L319 163 H444" stroke="#4f74a8" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M16 198 H110 L122 180.5 L134 198 H240 L252 180.5 L264 198 H444" stroke="#55b2a8" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="122" cy="40.5" r="6" fill="#0e1513" stroke="#e8eee9" stroke-width="1.6"/><circle cx="122" cy="40.5" r="3.9" fill="#C05B37"/>
+            <text x="131" y="43.5" fill="#bfcfc8" font-size="8">Auto mode</text>
+            <circle cx="76" cy="110.5" r="6" fill="#0e1513" stroke="#e8eee9" stroke-width="1.6"/><circle cx="76" cy="110.5" r="3.9" fill="#C05B37"/>
+            <text x="85" y="113.5" fill="#bfcfc8" font-size="8">AuditBench</text>
+            <circle cx="122" cy="180.5" r="6" fill="#0e1513" stroke="#e8eee9" stroke-width="1.6"/><circle cx="122" cy="180.5" r="3.9" fill="#C05B37"/>
+            <text x="131" y="183.5" fill="#bfcfc8" font-size="8">A3</text>
+            <circle cx="203" cy="40.5" r="6" fill="#0e1513" stroke="#e8eee9" stroke-width="1.6"/><circle cx="203" cy="40.5" r="3.9" fill="#316AA8"/>
+            <text x="212" y="43.5" fill="#bfcfc8" font-size="8">Auto-review</text>
+            <circle cx="252" cy="180.5" r="6" fill="#0e1513" stroke="#e8eee9" stroke-width="1.6"/><circle cx="252" cy="180.5" r="3.9" fill="#316AA8"/>
+            <text x="261" y="183.5" fill="#bfcfc8" font-size="8">GPT-Red</text>
+            <circle cx="307" cy="145.5" r="6" fill="#0e1513" stroke="#e8eee9" stroke-width="1.6"/><circle cx="307" cy="145.5" r="3.9" fill="#C05B37"/>
+            <text x="316" y="148.5" fill="#bfcfc8" font-size="8">RL auditors</text>
+            <circle cx="379" cy="75.5" r="6" fill="#0e1513" stroke="#e8eee9" stroke-width="1.6"/><circle cx="379" cy="75.5" r="3.9" fill="#C05B37"/>
+            <text x="388" y="78.5" fill="#bfcfc8" font-size="8">Siren</text>
+            <circle cx="401" cy="110.5" r="6" fill="#0e1513" stroke="#e8eee9" stroke-width="1.6"/><circle cx="401" cy="110.5" r="3.9" fill="#316AA8"/>
+            <text x="410" y="113.5" fill="#bfcfc8" font-size="8">Eval gap</text>
+          </svg>
         </a>
         <div class="hero-frame-foot">
           <span><span lang="en">Anthropic × OpenAI</span><span lang="zh">Anthropic × OpenAI</span></span>
@@ -1290,7 +1326,7 @@ const TRACKS = [
   { id: 'interpretability', color: '#447970', en: 'Interpretability', zh: '可解释性' }
 ];
 const TRACK_MAP = Object.fromEntries(TRACKS.map(t => [t.id, t]));
-TRACK_MAP.whitebox = { id: 'whitebox', parent: 'deployment', color: TRACK_MAP.deployment.color, en: 'White-box monitoring', zh: '白盒监控' };
+TRACK_MAP.whitebox = { id: 'whitebox', parent: 'deployment', color: TRACK_MAP.deployment.color, en: 'Activation monitoring', zh: '激活监控' };
 TRACK_MAP.other = { id: 'other', code: '—', color: '#65716c', en: 'Infrastructure & governance', zh: '基础设施与治理' };
 
 const $ = id => document.getElementById(id);
