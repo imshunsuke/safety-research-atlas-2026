@@ -500,26 +500,6 @@ html[data-l="zh"] .sec-head .claim {
   color: var(--white);
 }
 
-.metro-tools {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-}
-.metro-zoom-btn {
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--white);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--ink);
-}
-.metro-zoom-btn[aria-pressed="true"] {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: var(--white);
-}
 .metro-pdf-link {
   font-family: var(--mono);
   font-size: 11px;
@@ -533,15 +513,38 @@ html[data-l="zh"] .sec-head .claim {
 .metro-pdf-link:hover { background: var(--teal); color: var(--white); }
 
 .metro-scroll {
-  overflow: auto;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--muted) var(--paper-alt);
+  user-select: none;
   background: #ffffff;
   position: relative;
 }
+.metro-scroll:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -2px;
+}
+.map-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.map-zoom input {
+  width: clamp(84px, 9vw, 128px);
+  height: 24px;
+  margin: 0;
+  accent-color: var(--teal);
+}
+.map-zoom output {
+  min-width: 4ch;
+  font-variant-numeric: tabular-nums;
+}
 .metro-sheet {
   position: relative;
-  width: 100%;
+  width: var(--map-width, 100%);
 }
-.metro-scroll.enlarged .metro-sheet { min-width: max(2600px, 175%); }
 .metro-sheet img { display: block; width: 100%; height: auto; }
 
 .org-mark { width: 1em; height: 1em; flex: none; fill: currentColor; vertical-align: -.1em; }
@@ -551,8 +554,6 @@ html[data-l="zh"] .sec-head .claim {
 .org-dot.anthropic { background: #C05B37; }
 .org-dot.openai { background: #316AA8; }
 
-@media (max-width: 760px) { .metro-sheet { min-width: 1450px; } }
-@media (min-width: 761px) { .metro-sheet { min-width: 1120px; } }
 
 .metro-hit {
   position: absolute;
@@ -1230,22 +1231,24 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
 <section class="sec is-night" id="roadmap">
   <div class="wrap">
     <div class="sec-head solo">
-      <h2 class="claim"><span lang="en">Evolution Map</span><span lang="zh">演进路线图</span></h2>
+      <h2 class="claim" id="roadmap-heading"><span lang="en">Evolution Map</span><span lang="zh">演进路线图</span></h2>
     </div>
 
     <div class="metro-shell">
       <div class="metro-bar">
         <div class="metro-pills" id="metro-filter-pills"></div>
         <div class="org-legend"><span><i aria-hidden="true" class="org-dot anthropic"></i>Anthropic</span><span><i aria-hidden="true" class="org-dot openai"></i>OpenAI</span></div>
-        <div class="metro-tools">
-          <button type="button" class="metro-zoom-btn" id="metro-zoom" aria-pressed="false"></button>
-          <a class="metro-pdf-link" id="metro-pdf" href="assets/safety-metro-2026-en.pdf" target="_blank" rel="noopener">PDF ↗</a>
+        <div class="map-zoom">
+          <label for="map-zoom"><span lang="en">Zoom</span><span lang="zh">缩放</span></label>
+          <input id="map-zoom" type="range" min="100" max="400" value="100" aria-valuetext="100%" aria-controls="siren">
+          <output id="map-scale" for="map-zoom" aria-live="off">100%</output>
         </div>
+        <a class="metro-pdf-link" id="metro-pdf" href="assets/safety-metro-2026-en.pdf" target="_blank" rel="noopener">PDF ↗</a>
       </div>
 
-      <div class="metro-scroll" id="siren">
+      <div class="metro-scroll" id="siren" role="region" aria-labelledby="roadmap-heading" tabindex="0">
         <div class="metro-sheet">
-          <img id="metro-image" src="assets/safety-metro-2026-en.png" alt="Anthropic and OpenAI research tracks, January–November 2026" width="4222" height="2242">
+          <img draggable="false" id="metro-image" src="assets/safety-metro-2026-en.png" alt="Anthropic and OpenAI research tracks, January–November 2026" width="4222" height="2242">
           <div id="metro-stops"></div>
         </div>
       </div>
@@ -1413,9 +1416,6 @@ function renderMetroToolbar() {
     return b;
   }));
 
-  const enlarged = $('siren').classList.contains('enlarged');
-  $('metro-zoom').setAttribute('aria-pressed', String(enlarged));
-  $('metro-zoom').textContent = enlarged ? L('Reset zoom', '恢复默认缩放') : L('Enlarge labels', '放大站名');
   $('metro-pdf').href = zh ? 'assets/safety-metro-2026.pdf' : 'assets/safety-metro-2026-en.pdf';
   $('header-pdf').href = $('metro-pdf').href;
 }
@@ -1534,6 +1534,17 @@ function showFinding(stop, scrollToDetail = false) {
     detail.focus({ preventScroll: true });
     detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
+}
+
+function resizeMap() {
+  const viewport = $('siren');
+  const center = (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth;
+  const slider = $('map-zoom');
+  const scale = slider.value + '%';
+  viewport.style.setProperty('--map-width', scale);
+  viewport.scrollLeft = center * viewport.scrollWidth - viewport.clientWidth / 2;
+  slider.setAttribute('aria-valuetext', scale);
+  $('map-scale').value = scale;
 }
 
 function drawAtlas() {
@@ -1738,7 +1749,6 @@ function applyLanguage() {
 
 $('btn-en').onclick = () => { if (zh) { zh = false; applyLanguage(); } };
 $('btn-zh').onclick = () => { if (!zh) { zh = true; applyLanguage(); } };
-$('metro-zoom').onclick = () => { $('siren').classList.toggle('enlarged'); renderMetroToolbar(); };
 $('lib-month').onchange = e => { libState.month = +e.target.value; renderLibrary(); };
 $('lib-search').oninput = e => { libState.q = e.target.value; renderLibrary(); };
 $('lib-reset').onclick = () => {
@@ -1766,6 +1776,8 @@ window.addEventListener('scroll', updateScroll, { passive: true });
 window.addEventListener('resize', updateScroll, { passive: true });
 
 applyLanguage();
+$('map-zoom').addEventListener('input', resizeMap);
+resizeMap();
 updateScroll();
 </script>
 </body>
