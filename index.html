@@ -1306,7 +1306,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-
           <div class="track-list" id="lib-track-list"></div>
         </div>
         <div>
-          <h3 class="side-block-title" id="team-label"><span lang="en">Anthropic team</span><span lang="zh">按 Anthropic 团队</span></h3>
+          <h3 class="side-block-title" id="team-label"><span lang="en">Anthropic publishing team</span><span lang="zh">按 Anthropic 发布团队</span></h3>
           <select class="side-select" id="lib-team" aria-labelledby="team-label"></select>
         </div>
         <div>
@@ -1348,21 +1348,26 @@ const anthropicAttribution = {
     "fellows": "participated",
     "publication": {
       "form": "note"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://alignment.anthropic.com/2026/neuron-basis-applications/": {
     "channel": "Alignment Science Blog",
     "fellows": "participated",
     "publication": {
       "form": "note"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://safeguards.anthropic.com/2026/automated-red-teaming/": {
     "team": "Safeguards",
     "channel": "Anthropic Safeguards Blog",
     "publication": {
       "form": "note"
-    }
+    },
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2611.10110": {
     "channel": "Alignment Science Blog",
@@ -1372,7 +1377,10 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/homeopathic-learning/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/homeopathic-learning/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://www.anthropic.com/document/flashprove-technical-report": {
     "team": "Frontier Red Team",
@@ -1383,7 +1391,8 @@ const anthropicAttribution = {
     "publication": {
       "form": "report",
       "blog": "https://www.anthropic.com/research/provable-inference"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://www-cdn.anthropic.com/519c17a5d23a794e8b6d50a854048d0b61e0d73a.pdf": {
     "team": "Alignment",
@@ -1395,28 +1404,33 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "manuscript",
       "blog": "https://www.anthropic.com/research/agents-judgment-calls"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://www.anthropic.com/research/alignment-assessment-ukaisi": {
     "team": "Alignment",
     "channel": "Anthropic Research",
     "publication": {
       "form": "report"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2610.30582": {
     "channel": "arXiv",
     "publication": {
       "form": "paper",
       "status": "preprint"
-    }
+    },
+    "teamEvidence": "affiliation",
+    "teamUrl": "https://arxiv.org/html/2610.30582v1"
   },
   "https://safeguards.anthropic.com/2026/self-assessment/": {
     "team": "Safeguards",
     "channel": "Anthropic Safeguards Blog",
     "publication": {
       "form": "report"
-    }
+    },
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2610.17062": {
     "channel": "Alignment Science Blog",
@@ -1426,14 +1440,18 @@ const anthropicAttribution = {
       "venue": "NeurIPS 2026",
       "venueUrl": "https://neurips.cc/virtual/2026/poster/153255",
       "blog": "https://alignment.anthropic.com/2026/graft/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/graft/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://www.anthropic.com/research/investigating-unintended-model-actions": {
     "team": "Alignment",
     "channel": "Anthropic Research",
     "publication": {
       "form": "report"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://www.lesswrong.com/posts/nc9dHfcB22JdMzGbr/j-lens-jacobian-filtering-enables-more-faithful-workspace-lenses": {
     "channel": "LessWrong",
@@ -1442,20 +1460,26 @@ const anthropicAttribution = {
     "publication": {
       "form": "note",
       "blog": "https://transformer-circuits.pub/2026/october-update/index.html"
-    }
+    },
+    "teamUrl": "https://transformer-circuits.pub/2026/october-update/index.html",
+    "team": "Interpretability",
+    "teamEvidence": "digest"
   },
   "https://safeguards.anthropic.com/2026/siren/": {
     "team": "Safeguards",
     "channel": "Anthropic Safeguards Blog",
     "publication": {
       "form": "report"
-    }
+    },
+    "teamEvidence": "blog"
   },
   "https://alignment.anthropic.com/2026/automated-em-search/": {
     "channel": "Alignment Science Blog",
     "publication": {
       "form": "report"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2610.00583": {
     "channel": "Alignment Science Blog",
@@ -1465,7 +1489,10 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/worse-together/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/worse-together/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2609.19587": {
     "channel": "Alignment Science Blog",
@@ -1475,13 +1502,18 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/red-teaming-auto-mode/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/red-teaming-auto-mode/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://www.anthropic.com/institute/measuring-pace-of-ai-development": {
     "channel": "Anthropic Institute",
     "publication": {
       "form": "report"
-    }
+    },
+    "team": "Anthropic Institute",
+    "teamEvidence": "institute"
   },
   "https://arxiv.org/abs/2609.02302": {
     "channel": "arXiv",
@@ -1490,7 +1522,9 @@ const anthropicAttribution = {
       "venue": "NeurIPS 2026",
       "venueUrl": "https://neurips.cc/virtual/2026/poster/148140",
       "blog": "https://www.lesswrong.com/posts/9DyiNexLoyJqwNWFn/improving-audit-realism-with-inference-time-compute-and"
-    }
+    },
+    "teamEvidence": "affiliation",
+    "teamUrl": "https://arxiv.org/html/2609.02302v1"
   },
   "https://www-cdn.anthropic.com/files/4zrzovbb/website/dd5feddcb3b7d20aadda6af4093ac1fb0c9d419e.pdf": {
     "channel": "Alignment Science Blog",
@@ -1500,7 +1534,10 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "manuscript",
       "blog": "https://alignment.anthropic.com/2026/taste/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/taste/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://alignment.anthropic.com/2026/automated-alignment-researchers/": {
     "team": "Alignment",
@@ -1512,7 +1549,8 @@ const anthropicAttribution = {
       "fullText": "https://arxiv.org/abs/2608.28945",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/automated-alignment-researchers/"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2608.25460": {
     "channel": "Alignment Science Blog",
@@ -1522,14 +1560,19 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/training-alignment-auditors/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/training-alignment-auditors/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://alignment.anthropic.com/2026/lie-detectors/": {
     "channel": "Alignment Science Blog",
     "fellows": "participated",
     "publication": {
       "form": "report"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2608.16747": {
     "channel": "Alignment Science Blog",
@@ -1539,7 +1582,10 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/chive/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/chive/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://alignment.anthropic.com/2026/reward-seeker/": {
     "team": "Alignment",
@@ -1547,21 +1593,25 @@ const anthropicAttribution = {
     "channel": "Alignment Science Blog",
     "publication": {
       "form": "report"
-    }
+    },
+    "teamEvidence": "credit"
   },
   "https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents": {
     "team": "Alignment",
     "channel": "Anthropic Research",
     "publication": {
       "form": "report"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://alignment.anthropic.com/2026/agentic-misalignment-summer-2026/": {
     "channel": "Alignment Science Blog",
     "fellows": "participated",
     "publication": {
       "form": "note"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2607.08173": {
     "channel": "arXiv",
@@ -1571,7 +1621,9 @@ const anthropicAttribution = {
       "venue": "ICML 2026",
       "venueUrl": "https://proceedings.mlr.press/v306/hopkins26a.html",
       "blog": "https://www.lesswrong.com/posts/7iKpyEMxTvxrTKxeT/overthinking-amplifying-reasoning-weights-makes-mo"
-    }
+    },
+    "teamEvidence": "fellowship",
+    "teamUrl": "https://arxiv.org/html/2607.08173v1"
   },
   "https://alignment.anthropic.com/2026/modular-pretraining/": {
     "team": "Alignment",
@@ -1583,7 +1635,8 @@ const anthropicAttribution = {
       "venue": "ICML 2026",
       "venueUrl": "https://proceedings.mlr.press/v306/roland26a.html",
       "blog": "https://alignment.anthropic.com/2026/modular-pretraining/"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://transformer-circuits.pub/2026/workspace/index.html": {
     "team": "Interpretability",
@@ -1594,7 +1647,8 @@ const anthropicAttribution = {
       "fullText": "https://arxiv.org/abs/2607.15495",
       "status": "preprint",
       "blog": "https://www.anthropic.com/research/global-workspace"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2606.28548": {
     "channel": "arXiv",
@@ -1604,7 +1658,10 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://transformer-circuits.pub/2026/june-update/index.html"
-    }
+    },
+    "teamUrl": "https://transformer-circuits.pub/2026/june-update/index.html",
+    "team": "Interpretability",
+    "teamEvidence": "digest"
   },
   "https://arxiv.org/abs/2606.24251": {
     "channel": "arXiv",
@@ -1614,7 +1671,9 @@ const anthropicAttribution = {
       "venue": "ICML 2026 · Mechanistic Interpretability Workshop",
       "venueUrl": "https://mechinterpworkshop.com/posters/",
       "project": "https://probe-misalignment.github.io/"
-    }
+    },
+    "teamEvidence": "fellowship",
+    "teamUrl": "https://arxiv.org/html/2606.24251v1"
   },
   "https://arxiv.org/abs/2606.08892": {
     "channel": "Alignment Science Blog",
@@ -1625,7 +1684,10 @@ const anthropicAttribution = {
       "venue": "NeurIPS 2026",
       "venueUrl": "https://neurips.cc/virtual/2026/poster/151011",
       "blog": "https://alignment.anthropic.com/2026/diffuse-ai-control/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/diffuse-ai-control/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2605.16626": {
     "channel": "Alignment Science Blog",
@@ -1635,7 +1697,10 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/sleight-bench/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/sleight-bench/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2605.12265": {
     "channel": "arXiv",
@@ -1645,7 +1710,9 @@ const anthropicAttribution = {
       "venue": "NeurIPS 2026",
       "venueUrl": "https://neurips.cc/virtual/2026/poster/152528",
       "blog": "https://www.lesswrong.com/posts/NxGHQ6DWqnrjm9r6F/how-useful-is-cross-domain-generalization-for-training-llm-2"
-    }
+    },
+    "teamEvidence": "fellowship",
+    "teamUrl": "https://arxiv.org/html/2605.12265v1"
   },
   "https://arxiv.org/abs/2605.12366": {
     "channel": "arXiv",
@@ -1654,7 +1721,9 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://www.lesswrong.com/posts/7vpvNM7viJqNWAdG7/classifier-context-rot-monitor-performance-degrades-with"
-    }
+    },
+    "teamEvidence": "fellowship",
+    "teamUrl": "https://arxiv.org/html/2605.12366v1"
   },
   "https://alignment.anthropic.com/2026/teaching-claude-why/": {
     "team": "Alignment",
@@ -1663,7 +1732,8 @@ const anthropicAttribution = {
     "publication": {
       "form": "report",
       "blog": "https://www.anthropic.com/research/teaching-claude-why"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://transformer-circuits.pub/2026/nla/index.html": {
     "team": "Interpretability",
@@ -1674,7 +1744,8 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "manuscript",
       "blog": "https://www.anthropic.com/research/natural-language-autoencoders"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2605.02087": {
     "channel": "Alignment Science Blog",
@@ -1685,21 +1756,27 @@ const anthropicAttribution = {
       "venue": "NeurIPS 2026",
       "venueUrl": "https://neurips.cc/virtual/2026/poster/149704",
       "blog": "https://alignment.anthropic.com/2026/msm/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/msm/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://transformer-circuits.pub/2026/may-update/index.html": {
     "team": "Interpretability",
     "channel": "Transformer Circuits",
     "publication": {
       "form": "note"
-    }
+    },
+    "teamEvidence": "digest"
   },
   "https://alignment.anthropic.com/2026/backdooring-classifiers/": {
     "channel": "Alignment Science Blog",
     "fellows": "participated",
     "publication": {
       "form": "report"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2604.16812": {
     "channel": "Alignment Science Blog",
@@ -1710,7 +1787,10 @@ const anthropicAttribution = {
       "venue": "ICML 2026",
       "venueUrl": "https://proceedings.mlr.press/v306/shenoy26a.html",
       "blog": "https://alignment.anthropic.com/2026/introspection-adapters/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/introspection-adapters/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://alignment.anthropic.com/2026/automated-w2s-researcher/": {
     "team": "Alignment",
@@ -1720,7 +1800,8 @@ const anthropicAttribution = {
     "publication": {
       "form": "report",
       "blog": "https://www.anthropic.com/research/automated-alignment-researchers"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2604.10290": {
     "channel": "Alignment Science Blog",
@@ -1730,7 +1811,10 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/ai-organizations/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/ai-organizations/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://transformer-circuits.pub/2026/emotions/index.html": {
     "team": "Interpretability",
@@ -1741,7 +1825,8 @@ const anthropicAttribution = {
       "fullText": "https://arxiv.org/abs/2604.07729",
       "status": "preprint",
       "blog": "https://www.anthropic.com/research/emotion-concepts-function"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://www.anthropic.com/engineering/claude-code-auto-mode": {
     "team": "Engineering",
@@ -1750,21 +1835,26 @@ const anthropicAttribution = {
     "channelUrl": "https://www.anthropic.com/research/claude-code-auto-mode",
     "publication": {
       "form": "report"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://alignment.anthropic.com/2026/coding-audit-realism/": {
     "channel": "Alignment Science Blog",
     "fellows": "participated",
     "publication": {
       "form": "report"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://alignment.anthropic.com/2026/automated-alignment-agent/": {
     "channel": "Alignment Science Blog",
     "fellows": "participated",
     "publication": {
       "form": "note"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://www.anthropic.com/engineering/eval-awareness-browsecomp": {
     "team": "Engineering",
@@ -1773,7 +1863,8 @@ const anthropicAttribution = {
     "channelUrl": "https://www.anthropic.com/research/eval-awareness-browsecomp",
     "publication": {
       "form": "report"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2602.22755": {
     "channel": "Alignment Science Blog",
@@ -1783,7 +1874,10 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/auditbench/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/auditbench/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2602.20400": {
     "channel": "Alignment Science Blog",
@@ -1793,14 +1887,18 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/challenges-hopes/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/challenges-hopes/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://www.anthropic.com/research/measuring-agent-autonomy": {
     "team": "Societal Impacts",
     "channel": "Anthropic Research",
     "publication": {
       "form": "note"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2602.11729": {
     "team": "Interpretability",
@@ -1811,7 +1909,8 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://www.anthropic.com/research/diff-tool"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2602.12318": {
     "channel": "Alignment Science Blog",
@@ -1821,7 +1920,10 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://alignment.anthropic.com/2026/abstractive-red-teaming/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/abstractive-red-teaming/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2601.23045": {
     "channel": "Alignment Science Blog",
@@ -1832,13 +1934,18 @@ const anthropicAttribution = {
       "venue": "ICLR 2026",
       "venueUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/53d6e1581fea800e38df4ab2701aa0ab-Abstract-Conference.html",
       "blog": "https://alignment.anthropic.com/2026/hot-mess-of-ai/"
-    }
+    },
+    "teamUrl": "https://alignment.anthropic.com/2026/hot-mess-of-ai/",
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://alignment.anthropic.com/2026/auditing-overt-saboteur/": {
     "channel": "Alignment Science Blog",
     "publication": {
       "form": "report"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2601.20245": {
     "team": "Societal Impacts",
@@ -1850,7 +1957,8 @@ const anthropicAttribution = {
       "form": "paper",
       "status": "preprint",
       "blog": "https://www.anthropic.com/research/AI-assistance-coding-skills"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2601.19062": {
     "team": "Alignment",
@@ -1862,14 +1970,17 @@ const anthropicAttribution = {
       "venue": "ICML 2026",
       "venueUrl": "https://proceedings.mlr.press/v306/sharma26a.html",
       "blog": "https://www.anthropic.com/research/disempowerment-patterns"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://alignment.anthropic.com/2026/petri-v2/": {
     "channel": "Alignment Science Blog",
     "fellows": "petri",
     "publication": {
       "form": "note"
-    }
+    },
+    "team": "Alignment",
+    "teamEvidence": "blog"
   },
   "https://arxiv.org/abs/2601.10387": {
     "team": "Interpretability",
@@ -1882,7 +1993,8 @@ const anthropicAttribution = {
       "venue": "ICML 2026",
       "venueUrl": "https://proceedings.mlr.press/v306/lu26g.html",
       "blog": "https://www.anthropic.com/research/assistant-axis"
-    }
+    },
+    "teamEvidence": "article"
   },
   "https://arxiv.org/abs/2601.04603": {
     "team": "Alignment",
@@ -1894,7 +2006,8 @@ const anthropicAttribution = {
       "venue": "ICLR 2026",
       "venueUrl": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/4f697305ef1f868ad77c3c0027989a6f-Abstract-Conference.html",
       "blog": "https://www.anthropic.com/research/next-generation-constitutional-classifiers"
-    }
+    },
+    "teamEvidence": "article"
   }
 };
 
@@ -1964,7 +2077,17 @@ function attributionDetails(study) {
   function add(label, value, source) {
     field(label, sourceLink(value, source));
   }
-  if (record.team) add(L('Team', '团队'), record.team, record.teamUrl);
+  const evidenceLabels = {
+    article: L('Article team credit', '主站文章标注'),
+    credit: L('Team named in another official report', '官方报告指明团队'),
+    blog: L('Team blog', '团队博客发布'),
+    digest: L('Featured in team update', '团队月报专门介绍'),
+    institute: L('Institute publication', '研究院发布'),
+    fellowship: L('Fellows participation confirmed', '仅核实 Fellows 项目参与'),
+    affiliation: L('Anthropic coauthor confirmed', '仅核实 Anthropic 作者署名')
+  };
+  if (record.team) field(L('Publishing team', '发布团队'), record.team);
+  if (record.teamEvidence) add(L('Attribution evidence', '归属依据'), evidenceLabels[record.teamEvidence], record.teamUrl);
   if (record.channel) add(L('Published via', '发布渠道'), record.channel, record.channelUrl);
   if (record.fellows) {
     const roles = {
@@ -2323,6 +2446,9 @@ function renderLibrary() {
   const enMo = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const teamSelect = $('lib-team');
   teamSelect.replaceChildren(new Option(L('All teams', '全部团队'), ''), ...teams.map(team => new Option(team, team)));
+  if (data.some(s => s[3] !== 'OpenAI' && !anthropicAttribution[s[2]]?.team)) {
+    teamSelect.add(new Option(L('Publishing team unconfirmed', '发布团队待核实'), 'unconfirmed'));
+  }
   teamSelect.value = libState.team;
   teamSelect.disabled = libState.auth === 'OpenAI';
 
@@ -2343,7 +2469,10 @@ function renderLibrary() {
 
   const q = libState.q.trim().toLowerCase();
   const hits = data.filter(s => {
-    if (libState.team && anthropicAttribution[s[2]]?.team !== libState.team) return false;
+    if (libState.team) {
+      const team = anthropicAttribution[s[2]]?.team || 'unconfirmed';
+      if (s[3] === 'OpenAI' || team !== libState.team) return false;
+    }
     if (libState.track && !matchesTopic(s, libState.track)) return false;
     if (libState.month && +s[0].slice(5, 7) !== libState.month) return false;
     if (libState.auth === 'anthropic-all' && s[3] === 'OpenAI') return false;
