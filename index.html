@@ -2055,9 +2055,9 @@ function institution(study) {
 
 function attributionDetails(study) {
   const url = study[2];
-  const record = anthropicAttribution[url];
   const fragment = document.createDocumentFragment();
-  if (!record) return fragment;
+  if (study[3] === 'OpenAI') return fragment;
+  const record = anthropicAttribution[url] || {};
 
   const list = el('dl', null, 'attribution');
   function sourceLink(value, source = url) {
@@ -2086,7 +2086,7 @@ function attributionDetails(study) {
     fellowship: L('Fellows participation confirmed', '仅核实 Fellows 项目参与'),
     affiliation: L('Anthropic coauthor confirmed', '仅核实 Anthropic 作者署名')
   };
-  if (record.team) field(L('Publishing team', '发布团队'), record.team);
+  field(L('Publishing team', '发布团队'), record.team || L('Unconfirmed', '待核实'));
   if (record.teamEvidence) add(L('Attribution evidence', '归属依据'), evidenceLabels[record.teamEvidence], record.teamUrl);
   if (record.channel) add(L('Published via', '发布渠道'), record.channel, record.channelUrl);
   if (record.fellows) {
