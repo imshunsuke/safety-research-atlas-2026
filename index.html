@@ -693,8 +693,10 @@ html[data-l="zh"] .sec-head .claim {
 .detail-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
+  flex-wrap: wrap;
 }
+.key-hint { font-size: 12px; color: var(--mint); }
 .detail-btn {
   padding: 4px 11px;
   border-radius: 999px;
@@ -2072,12 +2074,17 @@ function renderInterchangeChips() {
     b.append(institutionDot(stop.study), el('span', label));
     b.setAttribute('aria-label', institution(stop.study) + ' · ' + label);
     b.type = 'button';
-    b.onclick = () => showFinding(stop, true);
+    b.onclick = () => selectMapStop(stop);
     return b;
   }));
 }
 
-function showFinding(stop, scrollToDetail = false) {
+function selectMapStop(stop) {
+  showFinding(stop);
+  mapButtons.get(stop).focus({ preventScroll: true });
+}
+
+function showFinding(stop) {
   selectedStop = stop;
   updateMetroHighlights();
   const detail = $('study-detail');
@@ -2087,7 +2094,6 @@ function showFinding(stop, scrollToDetail = false) {
   if (!stop) return;
 
   const { study, followUp } = stop;
-  const idx = metroStops.indexOf(stop);
   const top = el('div', null, 'detail-top');
   const badges = el('div', null, 'detail-badges');
   for (const tid of study[4]) {
@@ -2102,20 +2108,14 @@ function showFinding(stop, scrollToDetail = false) {
   badges.prepend(institutionBadge(study, 'detail-track'));
 
   const nav = el('div', null, 'detail-nav');
-  const prevBtn = el('button', '← ' + L('Prev', '上一站'), 'detail-btn');
-  prevBtn.type = 'button';
-  prevBtn.onclick = () => showFinding(metroStops[(idx - 1 + metroStops.length) % metroStops.length], false);
-  const nextBtn = el('button', L('Next', '下一站') + ' →', 'detail-btn');
-  nextBtn.type = 'button';
-  nextBtn.onclick = () => showFinding(metroStops[(idx + 1) % metroStops.length], false);
   const closeBtn = el('button', '× ' + L('Close', '收起'), 'detail-btn');
   closeBtn.type = 'button';
   closeBtn.onclick = () => {
     const btn = mapButtons.get(stop);
-    showFinding(null, false);
+    showFinding(null);
     btn?.focus({ preventScroll: true });
   };
-  nav.append(prevBtn, nextBtn, closeBtn);
+  nav.append(el('span', L('← ↑ ↓ →  Select station', '← ↑ ↓ →  切换站点'), 'key-hint'), closeBtn);
   top.append(badges, nav);
 
   const notes = el('div', null, 'detail-notes');
@@ -2165,10 +2165,51 @@ function showFinding(stop, scrollToDetail = false) {
   actions.append(ret);
 
   detail.replaceChildren(top, el('h3', study[1]), attributionDetails(study), notes, ...extras, actions);
-  if (scrollToDetail) {
-    detail.focus({ preventScroll: true });
-    detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+const stationDirections = {
+  ArrowLeft: [-1, 0], ArrowRight: [1, 0],
+  ArrowUp: [0, -1], ArrowDown: [0, 1]
+};
+
+function navigateStation(event, origin, fromMap) {
+  const direction = stationDirections[event.key];
+  if (!origin || !direction || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  const lang = zh ? 'zh' : 'en';
+  const image = $('metro-image');
+  const point = ({ geometry }) => {
+    if (geometry['point' + lang]) return geometry['point' + lang];
+    const [x, y, width, height] = geometry[lang];
+    return [x + width / 2, y + height / 2];
+  };
+  const tracks = stop => stop.study === sirenStudy && !stop.followUp ? ['evaluation'] : stop.study[4];
+  const originTracks = tracks(origin);
+  const [x, y] = point(origin);
+  const [horizontal, vertical] = direction;
+  let next = null;
+  let best = Infinity;
+  for (const candidate of metroStops) {
+    const [cx, cy] = point(candidate);
+    const dx = (cx - x) * image.clientWidth / 100;
+    const dy = (cy - y) * image.clientHeight / 100;
+    if (horizontal && !tracks(candidate).some(track => originTracks.includes(track))) continue;
+    const forward = horizontal * dx + vertical * dy;
+    if (forward <= 0) continue;
+    const distance = Math.hypot(dx, dy);
+    if (distance < best) { next = candidate; best = distance; }
   }
+  if (!next) return;
+  showFinding(next);
+  const button = mapButtons.get(next);
+  const viewport = $('siren');
+  const bounds = button.getBoundingClientRect();
+  const frame = viewport.getBoundingClientRect();
+  if (bounds.left < frame.left || bounds.right > frame.right) {
+    viewport.scrollLeft += (bounds.left + bounds.right - frame.left - frame.right) / 2;
+  }
+  if (fromMap) button.focus();
+  else $('study-detail').focus({ preventScroll: true });
 }
 
 function resizeMap() {
@@ -2208,23 +2249,23 @@ function drawAtlas() {
     btn.dataset.align = x + w / 2 > 75 ? 'end' : 'start';
     btn.setAttribute('aria-controls', 'study-detail');
     btn.setAttribute('aria-pressed', 'false');
-    btn.onclick = () => showFinding(stop, true);
+    btn.onclick = () => selectMapStop(stop);
+    btn.onkeydown = event => navigateStation(event, stop, true);
     mapButtons.set(stop, btn);
     return btn;
   }));
   renderMetroToolbar();
   renderInterchangeChips();
   updateMetroHighlights();
-  if (selectedStop) showFinding(selectedStop, false);
+  if (selectedStop) showFinding(selectedStop);
 }
 
 function locateStopOnMap(stop) {
   metroFilter = 'all';
   renderMetroToolbar();
-  showFinding(stop, false);
+  selectMapStop(stop);
   const button = mapButtons.get(stop);
   button.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' });
-  $('study-detail').focus({ preventScroll: true });
 }
 
 function renderPanelB() {
@@ -2373,7 +2414,16 @@ function renderLibrary() {
   }));
 }
 
+let stationFocusRegion = null;
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('#btn-en, #btn-zh')) {
+    stationFocusRegion = event.target.closest('#metro-stops, #study-detail');
+  }
+});
+
 function applyLanguage() {
+  const region = stationFocusRegion === $('metro-stops') ? $('siren') : stationFocusRegion;
+  const before = region?.getBoundingClientRect();
   document.documentElement.dataset.l = zh ? 'zh' : 'en';
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   document.querySelector('.brand').setAttribute('aria-label', L('Back to cover', '返回首页'));
@@ -2386,6 +2436,13 @@ function applyLanguage() {
   drawAtlas();
   renderPanelB();
   renderLibrary();
+  if (selectedStop && region) {
+    const target = region === $('siren') ? mapButtons.get(selectedStop) : region;
+    target.focus({ preventScroll: true });
+    if (before.height > 0 && before.top < innerHeight && before.bottom > 0) {
+      window.scrollBy({ top: region.getBoundingClientRect().top - before.top, behavior: 'instant' });
+    }
+  }
 }
 
 $('btn-en').onclick = () => { if (zh) { zh = false; applyLanguage(); } };
@@ -2423,6 +2480,7 @@ window.addEventListener('resize', updateScroll, { passive: true });
 
 applyLanguage();
 $('map-zoom').addEventListener('input', resizeMap);
+$('study-detail').addEventListener('keydown', event => navigateStation(event, selectedStop, false));
 resizeMap();
 updateScroll();
 </script>
